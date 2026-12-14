@@ -1,0 +1,79 @@
+/* Responsive layer, loaded last so it can refine every section.
+   Breakpoints: 480 small phone | 700 phone (mobile menu) | 900 tablet | 1000 laptop (About clears the 3D pack) | 1920 large | 2560 extra large
+   Also: short landscape screens, touch (coarse pointer) targets, reduced motion. Section files keep their own 900px / 760px rules. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip}
+img,video{max-width:100%}
+header .logo{text-decoration:none}
+
+/* mobile menu button: hidden on wide screens */
+.nav-toggle{display:none}
+
+/* large screens: scale everything that is set in rem */
+@media (min-width:1920px){html{font-size:112.5%}}
+@media (min-width:2560px){html{font-size:131%}}
+
+/* tablet and below */
+@media (max-width:900px){
+ .sec{padding-top:7vh;padding-bottom:7vh}
+}
+
+/* phones */
+@media (max-width:700px){
+ :root{--gutter:1.15rem}
+ .hc{top:auto;bottom:6vh;transform:translateY(20px)}.hc.on{transform:none}
+ .ulab div span{display:none}.top{top:11vh}.hc p{font-size:.95rem}
+ header{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:8px}
+ .nav-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;margin:-6px -10px -6px 0;padding:0 10px;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ .nav-toggle span{display:block;height:2px;border-radius:2px;background:#f3ead7;transition:transform .3s,opacity .2s}
+ header.nav-open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+ header.nav-open .nav-toggle span:nth-child(2){opacity:0}
+ header.nav-open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+ header nav{position:absolute;top:100%;left:0;right:0;display:flex;flex-direction:column;padding:.3rem var(--gutter) .8rem;background:rgba(10,31,25,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid #f3ead71f;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .35s ease,visibility 0s .35s}
+ header.nav-open nav{clip-path:inset(0);visibility:visible;transition:clip-path .35s ease}
+ header nav a{margin:0;padding:1rem 0;font-size:1.05rem;border-bottom:1px solid #f3ead71a}
+ header nav a:last-child{border-bottom:0}
+}
+
+/* small phones */
+@media (max-width:480px){
+ h2{font-size:clamp(1.7rem,8.4vw,2.3rem)}
+ .hc .row{flex-direction:column;align-items:stretch}.hc .row .btn{text-align:center}
+ #quality .q-card,#lifestyle .card{border-radius:1.1rem}
+ .ft-links{gap:.6rem 1.2rem}
+}
+
+/* short landscape screens (phones turned sideways) */
+@media (max-height:520px) and (orientation:landscape){
+ header{padding-top:calc(5px + env(safe-area-inset-top,0px));padding-bottom:5px}.logo{font-size:1.1rem}
+ .hc h1{font-size:clamp(1.6rem,4.6vw,2.4rem)}.hc.b h1{font-size:clamp(2.4rem,8vw,4rem)}
+ .hc p{font-size:.88rem;margin-top:.4rem}.hc .row{margin-top:.7rem}.cue{margin-top:.7rem}
+ .top{top:calc(46px + 2vh)}.top h2{font-size:clamp(1.3rem,3.6vw,2rem)}.top p{display:none}
+ #inside .in-stick .sec{padding-top:calc(46px + 1vh)}
+ #process .sec{padding-top:calc(46px + 1vh);padding-bottom:3vh}#process .eb{display:none}
+ #inside h2,#inside .pn-lead,#inside .bowl{display:none}
+ #inside .inside{gap:.4rem}#inside .tab{padding:.3rem .8rem;font-size:.8rem}
+ #inside .panel h3{font-size:1.25rem}
+ #inside .pn-in{align-items:stretch;text-align:left}
+ #inside .pn-list{display:grid;grid-template-columns:1fr 1fr;column-gap:1.5rem;margin-top:.5rem}
+ #inside .pn-list li{padding:.4rem 0;font-size:.85rem}#inside .pn-list i{width:.9rem;height:.9rem}
+ #inside .pn-foot{padding-top:.5rem}
+ #inside .grow svg{height:24vh}#inside .grow .pn-list{grid-template-columns:repeat(4,minmax(0,1fr))}#inside .grow .pn-list li{font-size:.7rem;padding:.3rem}
+ #inside .comp{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:1.6rem;align-items:center}
+ #inside .comp .jar{grid-area:1/1/-1/2;width:auto;margin:0;order:0}#inside .jar .shot{height:44vh}
+ #inside .comp h3{grid-area:2/2}#inside .comp .label{grid-area:3/2;align-self:start;margin:.4rem 0 0;rotate:0deg;font-size:.72rem;padding:.5rem .8rem}
+ #inside .comp .label table,#inside .comp .label small{display:none}
+ #inside .comp .pn-foot{grid-area:4/2;align-self:start}
+ #inside .tex-row svg,#inside .tex .pn-list svg{height:9vh}#inside .tex-row span{display:none}
+}
+
+/* touch: comfortable tap targets */
+@media (pointer:coarse){
+ #inside .tab,.pn-next,.btn,.ft-top{min-height:44px}
+ .btn{display:inline-flex;align-items:center;justify-content:center}
+}
+
+@media (prefers-reduced-motion:reduce){
+ .rv,.hc{transition:none}html{scroll-behavior:auto}
+ header nav,.nav-toggle span{transition:none}
+}

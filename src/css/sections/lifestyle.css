@@ -1,0 +1,43 @@
+/* Lifestyle: split heading over three menu-board cards */
+#lifestyle .sec{max-width:none;padding:13vh 3vw}
+#lifestyle .lf-head{display:grid;grid-template-columns:1.35fr 1fr;gap:5rem;align-items:end}
+#lifestyle .lf-head h2{margin:0;max-width:none;font-size:clamp(2rem,4.4vw,3.8rem);line-height:1.1}
+#lifestyle .lf-head h2 em{font-style:normal;color:var(--gold)}
+#lifestyle .lf-head p{margin:0;max-width:30rem;line-height:1.7}
+#lifestyle .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;margin-top:4rem}
+#lifestyle .card{position:relative;min-height:0;padding:2.2rem 2.2rem 1.6rem;border:1px solid #f3ead72b;border-radius:1.6rem;overflow:hidden;color:#f3ead7;background:linear-gradient(180deg,#ffffff12,#ffffff05);transition:opacity .8s,transform .8s,border-color .3s,background .3s}
+#lifestyle .card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--a)}
+#lifestyle .card:hover{border-color:var(--a);background:linear-gradient(180deg,#ffffff1c,#ffffff08)}
+#lifestyle .lf-n{display:block;font:800 clamp(3rem,5vw,4.5rem)/1 "Bricolage Grotesque",sans-serif;color:var(--a)}
+#lifestyle .card h3{margin:1.2rem 0 .5rem;font-size:1.5rem;color:#f3ead7}
+#lifestyle .card p{margin:0;color:#c9d2c4;opacity:1;line-height:1.6}
+#lifestyle .card ol{margin:1.8rem 0 0;padding:0;list-style:none}
+#lifestyle .card li{display:flex;gap:.9rem;padding:1.05rem 0;border-top:1px solid #f3ead71f;font-size:1rem;line-height:1.5}
+#lifestyle .card li::before{content:"\2192";flex:none;color:var(--a);font-weight:700;transition:transform .25s}
+#lifestyle .card li:hover::before{transform:translateX(4px)}
+@media (max-width:900px){#lifestyle .lf-head,#lifestyle .cards{grid-template-columns:1fr;gap:1.2rem}#lifestyle .cards{margin-top:2.5rem}#lifestyle .card{padding:1.6rem}}
+#lifestyle .lf-img{display:block;width:calc(100% + 4.4rem);max-width:none;height:auto;margin:-2.2rem -2.2rem 1.6rem;aspect-ratio:3/2;object-fit:cover}
+@media (max-width:900px){#lifestyle .lf-img{width:calc(100% + 3.2rem);margin:-1.6rem -1.6rem 1.2rem}}
+
+/* Lifestyle motion: staggered reveal, photo settle, accent bar draw, dish rows slide in, hover lift */
+#lifestyle .card:nth-child(1){--i:0}#lifestyle .card:nth-child(2){--i:1}#lifestyle .card:nth-child(3){--i:2}
+#lifestyle .card{transition:opacity .8s calc(var(--i)*.15s),transform .8s calc(var(--i)*.15s),translate .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .3s,background .3s}
+#lifestyle .card:hover{translate:0 -8px;box-shadow:0 26px 50px #0007}
+#lifestyle .card::before{transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--i)*.15s + .3s)}
+#lifestyle .card.in::before{transform:scaleX(1)}
+#lifestyle .lf-img{transform:scale(1.18);transition:transform 1.5s cubic-bezier(.2,.7,.2,1) calc(var(--i)*.15s + .1s)}
+#lifestyle .card.in .lf-img{transform:scale(1)}
+#lifestyle .card.in:hover .lf-img{transform:scale(1.07);transition-duration:.9s;transition-delay:0s}
+#lifestyle .lf-n{opacity:0;translate:0 18px;transition:opacity .7s calc(var(--i)*.15s + .35s),translate .7s calc(var(--i)*.15s + .35s)}
+#lifestyle .card.in .lf-n{opacity:1;translate:none}
+#lifestyle .card li{opacity:0;translate:0 14px;transition:opacity .6s,translate .6s,padding-left .3s}
+#lifestyle .card.in li{opacity:1;translate:none}
+#lifestyle .card.in li:nth-child(1){transition-delay:calc(var(--i)*.15s + .6s)}
+#lifestyle .card.in li:nth-child(2){transition-delay:calc(var(--i)*.15s + .72s)}
+#lifestyle .card.in li:nth-child(3){transition-delay:calc(var(--i)*.15s + .84s)}
+#lifestyle .card.in li:hover{padding-left:.5rem;transition-delay:0s}
+@media (prefers-reduced-motion:reduce){
+ #lifestyle .card,#lifestyle .card::before,#lifestyle .lf-img,#lifestyle .lf-n,#lifestyle .card li{transition:none!important}
+ #lifestyle .card::before{transform:none}#lifestyle .lf-img{transform:none}#lifestyle .lf-n,#lifestyle .card li{opacity:1;translate:none}
+ #lifestyle .card:hover{translate:none}
+}

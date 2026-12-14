@@ -1,0 +1,23 @@
+/* About (philosophy): layered gradient backdrop with a warm glow behind the pack, gradient cards and numerals */
+#philosophy{background:
+ radial-gradient(52rem 38rem at 80% 40%,rgba(228,177,76,.5),transparent 65%),
+ radial-gradient(38rem 28rem at -4% 2%,rgba(224,122,150,.18),transparent 62%),
+ radial-gradient(44rem 28rem at 28% 104%,rgba(111,191,152,.24),transparent 62%),
+ linear-gradient(165deg,#f7eedb 0%,#f1e1bf 55%,#ecd3a2 100%)}
+#philosophy h2{background:linear-gradient(100deg,#1c2a24 35%,#7a5412 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#philosophy .pill div{position:relative;background:linear-gradient(145deg,#f5e8cb 0%,#ebd8ae 100%);border:1px solid #ffffff80;box-shadow:0 14px 32px rgba(138,95,16,.14),inset 0 1px 0 #ffffffaa;transition:translate .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+#philosophy .pill div:hover{translate:0 -6px;box-shadow:0 22px 40px rgba(138,95,16,.22),inset 0 1px 0 #ffffffaa}
+#philosophy .pill b{background:linear-gradient(135deg,#7a5412 0%,#d9a441 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #philosophy{background:
+ radial-gradient(52rem 38rem at 80% 40%,rgba(217,164,65,.22),transparent 65%),
+ radial-gradient(38rem 28rem at -4% 2%,rgba(224,122,150,.1),transparent 62%),
+ radial-gradient(44rem 28rem at 28% 104%,rgba(111,191,152,.12),transparent 62%),
+ linear-gradient(165deg,#15201b 0%,#1a2a23 100%)}
+ :root:not([data-theme="light"]) #philosophy h2{background:none;color:var(--ink)}
+ :root:not([data-theme="light"]) #philosophy .pill div{background:linear-gradient(145deg,#24382f,#1b2b25);border-color:#ffffff14;box-shadow:0 14px 32px #0005,inset 0 1px 0 #ffffff12}}
+:root[data-theme="dark"] #philosophy{background:
+ radial-gradient(52rem 38rem at 80% 40%,rgba(217,164,65,.22),transparent 65%),
+ linear-gradient(165deg,#15201b 0%,#1a2a23 100%)}
+:root[data-theme="dark"] #philosophy h2{background:none;color:var(--ink)}
+:root[data-theme="dark"] #philosophy .pill div{background:linear-gradient(145deg,#24382f,#1b2b25);border-color:#ffffff14}
+@media (prefers-reduced-motion:reduce){#philosophy .pill div{transition:none}#philosophy .pill div:hover{translate:none}}

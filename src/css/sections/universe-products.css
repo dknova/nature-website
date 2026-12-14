@@ -1,0 +1,31 @@
+/* Ingredient universe + Products: gradient stages (painted on the pinned .stage so they fill the screen, behind the 3D canvas).
+   Top edge picks up the bottom of the About gradient (#ecd3a2); the universe fades to a warm cream that the products stage continues from. */
+#universe .stage,#products .stage{
+ --g-grain:rgba(228,177,76,.55);--g-nut:rgba(206,128,66,.5);--g-seed:rgba(111,191,152,.5);--g-fruit:rgba(224,122,150,.5);
+ --u-hi:rgba(255,244,214,.75);--u-a:#ecd3a2;--u-b:#f4e8cc;--u-c:#f3e3c2;
+ --p-a:#f3e3c2;--p-b:#f7efdc;--p-c:#f1e2bd;--p-glow:rgba(255,252,242,.95);--p-rose:rgba(224,122,150,.2);--p-sage:rgba(111,191,152,.3)}
+/* Ingredient universe: one soft glow per category column (grains, nuts, seeds, fruits) rising from the labels */
+#universe .stage{background:
+ radial-gradient(22vw 46vh at 21.9% 90%,var(--g-grain),transparent 72%),
+ radial-gradient(22vw 46vh at 40.6% 90%,var(--g-nut),transparent 72%),
+ radial-gradient(22vw 46vh at 59.4% 90%,var(--g-seed),transparent 72%),
+ radial-gradient(22vw 46vh at 78.1% 90%,var(--g-fruit),transparent 72%),
+ radial-gradient(60vw 40vh at 92% 4%,var(--u-hi),transparent 70%),
+ linear-gradient(180deg,var(--u-a) 0%,var(--u-b) 34%,var(--u-c) 100%)}
+/* Products: a bright spotlight behind the pack row, rose and sage tints in the corners, then on into the ingredient story */
+#products .stage{background:
+ radial-gradient(64vw 58vh at 50% 52%,var(--p-glow),transparent 72%),
+ radial-gradient(40vw 40vh at 0% 6%,var(--p-rose),transparent 70%),
+ radial-gradient(44vw 44vh at 100% 100%,var(--p-sage),transparent 70%),
+ radial-gradient(40vw 34vh at 0% 100%,rgba(228,177,76,.28),transparent 70%),
+ linear-gradient(180deg,var(--p-a) 0%,var(--p-b) 45%,var(--p-c) 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#universe,#products) .stage{
+ --g-grain:rgba(217,164,65,.3);--g-nut:rgba(206,128,66,.28);--g-seed:rgba(111,191,152,.28);--g-fruit:rgba(224,122,150,.26);
+ --u-hi:rgba(217,164,65,.1);--u-a:#1a2a23;--u-b:#15201b;--u-c:#18241e;--p-a:#18241e;--p-b:#1a2a23;--p-c:#15201b;--p-glow:rgba(70,110,92,.5);--p-rose:rgba(224,122,150,.12);--p-sage:rgba(111,191,152,.16)}}
+:root[data-theme="dark"] :is(#universe,#products) .stage{
+ --g-grain:rgba(217,164,65,.3);--g-nut:rgba(206,128,66,.28);--g-seed:rgba(111,191,152,.28);--g-fruit:rgba(224,122,150,.26);
+ --u-hi:rgba(217,164,65,.1);--u-a:#1a2a23;--u-b:#15201b;--u-c:#18241e;--p-a:#18241e;--p-b:#1a2a23;--p-c:#15201b;--p-glow:rgba(70,110,92,.5);--p-rose:rgba(224,122,150,.12);--p-sage:rgba(111,191,152,.16)}
+/* headline picks up the same warm gradient as About (light mode only) */
+#universe .top h2,#products .top h2{background:linear-gradient(100deg,#1c2a24 40%,#7a5412 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#universe,#products) .top h2{background:none;color:var(--ink)}}
+:root[data-theme="dark"] :is(#universe,#products) .top h2{background:none;color:var(--ink)}

@@ -1,0 +1,8 @@
+/* Page layout: one shared side gutter for every section (3vw on wide screens, a fixed minimum on phones, see responsive.css) */
+:root{--gutter:3vw}
+.sec,#inside .inside{max-width:none;padding-left:var(--gutter);padding-right:var(--gutter)}
+header,footer,#products .cap{padding-left:var(--gutter);padding-right:var(--gutter)}
+.hc,.top{left:var(--gutter)}
+@media (min-width:701px){.fa{left:var(--gutter)}.fb{right:var(--gutter)}}
+/* About: keep the text clear of the 3D pack on the right */
+@media (min-width:1000px){#philosophy .sec{padding-right:42vw}}

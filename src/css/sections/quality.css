@@ -1,0 +1,63 @@
+/* Quality: split heading over a three-card mosaic */
+#quality .sec{max-width:none;padding:13vh 3vw}
+#quality .q-head{display:grid;grid-template-columns:1.35fr 1fr;gap:5rem;align-items:end}
+#quality .q-head h2{margin:0;max-width:none;font-size:clamp(2rem,4.4vw,3.8rem);line-height:1.1}
+#quality .q-head h2 em{font-style:normal;color:var(--eb)}
+#quality .q-head p{margin:0;max-width:32rem;line-height:1.7}
+#quality .q-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:1.6rem;margin-top:4rem;text-align:left}
+#quality .q-card{display:flex;flex-direction:column;padding:2.4rem;border-radius:1.6rem;overflow:hidden}
+#quality .q-card h3{margin:0 0 .9rem;font-size:1.6rem;color:inherit}
+#quality .q-card p{margin:0;color:inherit;opacity:.85;line-height:1.65}
+#quality .q-fresh{grid-row:span 2;background:#0f2a22;color:#f3ead7}
+#quality .q-fresh svg{width:min(100%,19rem);margin:auto;padding:1rem 0}
+#quality .q-label{background:#e4b14c;color:#21180f}
+#quality .q-listen{background:#8c2f45;color:#fff1e6}
+#quality .q-chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0 0;padding:0;list-style:none}
+#quality .q-chips li{padding:.35rem .85rem;border:1px solid currentColor;border-radius:99px;font-size:.85rem;font-weight:600}
+#quality .q-talk{display:flex;gap:.6rem;margin-top:1.1rem}
+#quality .q-talk i{display:block;width:3.4rem;height:2.2rem;border-radius:1.1rem 1.1rem 1.1rem .2rem;background:radial-gradient(circle,#8c2f45 3px,#0000 4px) center/.8rem 100% #fff1e6}
+#quality .q-talk i+i{margin-top:.8rem;border-radius:1.1rem 1.1rem .2rem 1.1rem;background-color:#e4b14c}
+#quality .note{margin:1rem 0 0;padding:.9rem 1.1rem;border:1.5px dashed var(--gold);border-radius:1rem;text-align:left}
+@media (max-width:760px){#quality .q-head,#quality .q-grid{grid-template-columns:1fr;gap:1rem}#quality .q-fresh{grid-row:auto}#quality .q-fresh svg{width:12rem}#quality .q-card{padding:1.5rem}}
+
+/* Quality motion: hover lift */
+#quality .q-card{transition:opacity .8s,transform .8s,translate .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+#quality .q-card:hover{translate:0 -6px;box-shadow:0 22px 44px #0003}
+@media (prefers-reduced-motion:reduce){#quality .q-card{transition:none}#quality .q-card:hover{translate:none}}
+
+/* Quality motion: staggered reveal, floating pack, spinning sun, drawn strike and tick, popping chips, bobbing chat bubbles */
+#quality .q-card:nth-child(1){--i:0}#quality .q-card:nth-child(2){--i:1}#quality .q-card:nth-child(3){--i:2}
+#quality .q-card{transform:translateY(46px) scale(.96);transition:opacity .8s calc(var(--i)*.15s),transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--i)*.15s),translate .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+#quality .q-card.in{transform:none}
+#quality .q-fresh svg *{transform-box:fill-box}
+#quality .sun-rays{transform-origin:center;animation:qSpin 26s linear infinite}
+#quality .sun-core{transform-origin:center;animation:qPulse 3.2s ease-in-out infinite}
+#quality .pack{animation:qFloat 4.2s ease-in-out infinite}
+#quality .q-shadow{transform-origin:center;animation:qShadow 4.2s ease-in-out infinite}
+#quality .strike,#quality .tick{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.4,.1,.2,1) .8s}
+#quality .tick{transition-delay:1.3s;transition-duration:.7s}
+#quality .q-card.in .strike,#quality .q-card.in .tick{stroke-dashoffset:0}
+#quality .q-chips li{opacity:0;transform:scale(.8) translateY(8px);transition:opacity .45s,transform .45s cubic-bezier(.3,1.5,.5,1),background .25s,color .25s}
+#quality .q-card.in .q-chips li{opacity:1;transform:none}
+#quality .q-card.in .q-chips li:nth-child(1){transition-delay:calc(var(--i)*.15s + .75s)}
+#quality .q-card.in .q-chips li:nth-child(2){transition-delay:calc(var(--i)*.15s + .85s)}
+#quality .q-card.in .q-chips li:nth-child(3){transition-delay:calc(var(--i)*.15s + .95s)}
+#quality .q-card.in .q-chips li:nth-child(4){transition-delay:calc(var(--i)*.15s + 1.05s)}
+#quality .q-card.in .q-chips li:hover{transition-delay:0s;background:currentColor}
+#quality .q-card.in .q-chips li:hover{background:#ffffff26}
+#quality .q-talk i{opacity:0;transform:scale(.4);transform-origin:0 100%}
+#quality .q-talk i+i{transform-origin:100% 100%}
+#quality .q-card.in .q-talk i{animation:qPop .6s cubic-bezier(.3,1.5,.5,1) 1s forwards,qBob 2.4s ease-in-out 1.7s infinite}
+#quality .q-card.in .q-talk i+i{animation-delay:1.35s,2.2s}
+@keyframes qSpin{to{transform:rotate(360deg)}}
+@keyframes qPulse{50%{transform:scale(1.14)}}
+@keyframes qFloat{50%{transform:translateY(-7px)}}
+@keyframes qShadow{50%{transform:scaleX(.88);opacity:.2}}
+@keyframes qPop{to{opacity:1;transform:scale(1)}}
+@keyframes qBob{50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){
+ #quality .q-card,#quality .q-chips li,#quality .strike,#quality .tick{transition:none!important}
+ #quality .sun-rays,#quality .sun-core,#quality .pack,#quality .q-shadow,#quality .q-talk i{animation:none!important}
+ #quality .q-card{transform:none}#quality .q-chips li,#quality .q-talk i{opacity:1;transform:none}
+ #quality .strike,#quality .tick{stroke-dashoffset:0}
+}
